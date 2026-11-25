@@ -71,6 +71,11 @@ TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
 TW_NO_SCREEN_TIMEOUT := false
 
+# Battery: read /sys/class/power_supply/battery directly. Without this TWRP 14.1 asks the health
+# HAL, which this recovery does not ship, and the battery level stays empty. (TW_CUSTOM_BATTERY_PATH
+# alone does not turn this on: Android.mk tests the flag before it sets it.)
+TW_USE_LEGACY_BATTERY_SERVICES := true
+
 # No MTP: switching the USB gadget to mtp,adb hangs a kernel worker on this 3.10 kernel and the
 # hung task watchdog panics the phone after ~60 s (first fastboot boot test). USB stays in adb
 # mode; copy files with adb push/pull.

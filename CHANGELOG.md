@@ -2,6 +2,11 @@
 
 Every TWRP build that boots on the phone (Moto G4 XT1622), newest first.
 
+## Unreleased: 2026-11-25, build 2 (in progress)
+
+- Battery level and charging state show again: TWRP reads them from the kernel
+  (`TW_USE_LEGACY_BATTERY_SERVICES`). Build 1 asked the battery HAL, which is not in this recovery.
+
 ## Unreleased: 2026-11-25, build 1 (tested with `fastboot boot`, not flashed yet)
 
 First build that boots. Image 16625664 bytes, 253952 bytes free in the recovery partition.
