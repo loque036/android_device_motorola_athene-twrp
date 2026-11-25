@@ -72,8 +72,8 @@ TW_NO_SCREEN_TIMEOUT := false
 
 # twrp-14.1 links recovery against libboot_control_client but does not copy it into the ramdisk
 # (recovery then fails with "CANNOT LINK EXECUTABLE" and init restarts it every 5 s).
-TARGET_RECOVERY_DEVICE_MODULES += libboot_control_client
-TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += $(TARGET_OUT_SHARED_LIBRARIES)/libboot_control_client.so
+TARGET_RECOVERY_DEVICE_MODULES += libboot_control_client android.hardware.boot-V1-ndk
+TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES +=     $(TARGET_OUT_SHARED_LIBRARIES)/libboot_control_client.so     $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.boot-V1-ndk.so
 
 # /data is not encrypted on this phone (3.10 kernel f2fs) - no crypto, saves space.
 TW_INCLUDE_CRYPTO := false
