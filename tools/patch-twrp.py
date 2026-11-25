@@ -66,4 +66,13 @@ patch(R,
       '    make_f2fs_cmd.push_back("compression");\n',
       "athene (1f)")
 
+# (2) TW_INPUT_BLACKLIST never matches with the soong build: the cflag is already a string
+#     literal (-DTW_INPUT_BLACKLIST="hbtp_vm") and EXPAND() quotes it a second time, so device
+#     names are compared with "\"hbtp_vm\"". athene's hbtp_vm (virtual touch helper with relative
+#     axes) is then taken for a mouse and TWRP draws a mouse pointer.
+patch("bootable/recovery/minuitwrp/events.cpp",
+      '    char* bl = strdup(EXPAND(TW_INPUT_BLACKLIST));\n',
+      '    char* bl = strdup(TW_INPUT_BLACKLIST);  // athene (2): soong already quotes it\n',
+      "athene (2)")
+
 print("\n".join(done))
