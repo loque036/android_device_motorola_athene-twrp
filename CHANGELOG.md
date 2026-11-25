@@ -2,6 +2,35 @@
 
 Every TWRP build that boots on the phone (Moto G4 XT1622), newest first.
 
-## Unreleased
+## Unreleased: 2026-11-25, build 1 (tested with `fastboot boot`, not flashed yet)
 
-- Repository created: README, license.
+First build that boots. Image 16625664 bytes, 253952 bytes free in the recovery partition.
+
+Works (checked over adb, loaded with `fastboot boot`):
+- Boots to the TWRP home screen in about 14 s; display, brightness.
+- adb in recovery: shell, push and pull (16 MB file, checksum matches).
+- /data (f2fs) and /cache mount; internal storage visible at /sdcard.
+- Stable: no kernel panic after several minutes.
+
+Not tested yet: touch, backup and restore, installing zips, adb sideload.
+
+Known limits:
+- No MTP: copy files with `adb push`/`adb pull`. Switching the USB mode is not reliable on
+  the 3.10 kernel.
+- No logcat in recovery (space). TWRP's log is /tmp/recovery.log.
+- The clock is wrong until it is set (same as LineageOS before it has network).
+- No decryption: /data is not encrypted on this phone.
+
+How it got there (one fix per test boot):
+- Ramdisk trimmed to fit the 16.1 MB partition next to the kernel and dt.img: no crypto
+  libraries (ICU, keystore), no fsck.f2fs or sload_f2fs (unsafe for this /data), no logcat.
+- recovery could not start: libboot_control_client and the boot HAL library were missing from
+  the ramdisk.
+- /data and /cache did not mount: fstab now uses /dev/block/by-name.
+- The phone panicked after 62 s: the kernel's hung task watchdog flagged an idle power
+  management worker. Switched off in recovery, as Android itself does.
+- A mouse pointer was drawn: the input blacklist did not work with the soong build (patched).
+
+## Repository created
+
+- README, license, device tree, build and packing scripts.
