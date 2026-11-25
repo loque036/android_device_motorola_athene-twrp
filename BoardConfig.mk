@@ -70,6 +70,11 @@ TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
 TW_NO_SCREEN_TIMEOUT := false
 
+# No MTP: switching the USB gadget to mtp,adb hangs a kernel worker on this 3.10 kernel and the
+# hung task watchdog panics the phone after ~60 s (first fastboot boot test). USB stays in adb
+# mode; copy files with adb push/pull.
+TW_EXCLUDE_MTP := true
+
 # twrp-14.1 links recovery against libboot_control_client but does not copy it into the ramdisk
 # (recovery then fails with "CANNOT LINK EXECUTABLE" and init restarts it every 5 s).
 TARGET_RECOVERY_DEVICE_MODULES += libboot_control_client android.hardware.boot-V1-ndk
