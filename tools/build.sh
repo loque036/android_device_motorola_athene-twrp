@@ -16,7 +16,7 @@ echo "##### [$(date "+%F %T")] build"
 export ALLOW_MISSING_DEPENDENCIES=true
 set +u
 source build/envsetup.sh
-lunch twrp_athene-eng
+lunch twrp_athene-ap2a-eng  # Android 14: <product>-<release>-<variant>
 mka -j$(nproc) recoveryimage
 
 echo "##### [$(date "+%F %T")] pack"
