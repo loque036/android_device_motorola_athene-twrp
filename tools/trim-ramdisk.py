@@ -6,7 +6,9 @@
 #
 # Reads the xz-compressed newc cpio from the build, drops the entries in REMOVE (keeping every
 # other entry's mode, owner and contents exactly as built) and writes it again as xz with a CRC32
-# check (the kernel's xz decompressor does not support CRC64).
+# check (the kernel's xz decompressor does not support CRC64). Inode numbers and timestamps are
+# normalised like mkbootfs does (sequential inodes, mtime 0): smaller after compression and
+# reproducible.
 import lzma, sys
 
 REMOVE = {
@@ -17,9 +19,6 @@ REMOVE = {
     "system/bin/keystore_cli_v2",
     "system/lib64/libchrome.so",               # only keystore_cli_v2
     "system/lib64/libevent.so",                # only libchrome
-    "system/lib64/libkeymint_support.so",      # only keystore_cli_v2
-    "system/lib64/android.system.keystore2-V4-ndk.so",  # only keystore_cli_v2
-    "system/lib64/android.security.apc-ndk.so",         # only keystore_cli_v2
     # fsck.f2fs from Android 14 "repairs" the 3.10 kernel f2fs /data into a broken one, and
     # sload_f2fs is only used after a modern make_f2fs. Never run either on this phone.
     "system/bin/fsck.f2fs",
@@ -27,6 +26,8 @@ REMOVE = {
     # TWRP app installer (TW_EXCLUDE_TWRPAPP does not drop it in twrp-14.1)
     "system/bin/me.twrp.twrpapp.apk",
     "system/bin/privapp-permissions-twrpapp.xml",
+    # OPPO/Realme firmware decryption
+    "system/bin/ozip_decrypt",
 }
 
 src, dst = sys.argv[1], sys.argv[2]
@@ -40,6 +41,7 @@ def pad4(n):
 out = bytearray()
 pos = 0
 removed = []
+ino = 300000
 while True:
     hdr = data[pos:pos + 110]
     if hdr[:6] not in (b"070701", b"070702"):
@@ -58,7 +60,9 @@ while True:
     if name.lstrip("./") in REMOVE:
         removed.append((name, filesize))
         continue
-    out += entry
+    ino += 1
+    f[0], f[5] = ino, 0  # c_ino, c_mtime
+    out += hdr[:6] + b"".join(b"%08X" % v for v in f) + entry[110:]
 
 missing = REMOVE - {n.lstrip("./") for n, _ in removed}
 for n, s in removed:

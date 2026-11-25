@@ -91,6 +91,5 @@ TW_NO_FASTBOOTD := true
 # while openaes/Android.mk skips building it. Unset already builds recovery with
 # -DTW_EXCLUDE_ENCRYPTED_BACKUPS (bootable/recovery/Android.mk).
 
-# Debug (remove once stable)
-TWRP_INCLUDE_LOGCAT := true
-TARGET_USES_LOGD := true
+# No logcat/logd: no room in the recovery partition. TWRP's own log is /tmp/recovery.log
+# (adb pull), and dmesg works.
