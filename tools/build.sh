@@ -19,6 +19,8 @@ source build/envsetup.sh
 lunch twrp_athene-ap2a-eng  # Android 14: <product>-<release>-<variant>
 # Build the ramdisk only: the build's own recovery.img (kernel + untrimmed ramdisk, no dt) is
 # over the partition size and stops ninja. The image is packed below.
+# The build never removes files from recovery/root once a module is dropped: start clean.
+rm -rf $P/recovery/root $P/ramdisk-recovery.img $P/ramdisk-recovery.cpio
 mka -j$(nproc) $P/ramdisk-recovery.img
 
 echo "##### [$(date "+%F %T")] trim ramdisk"
