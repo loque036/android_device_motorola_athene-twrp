@@ -70,6 +70,11 @@ TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
 TW_NO_SCREEN_TIMEOUT := false
 
+# twrp-14.1 links recovery against libboot_control_client but does not copy it into the ramdisk
+# (recovery then fails with "CANNOT LINK EXECUTABLE" and init restarts it every 5 s).
+TARGET_RECOVERY_DEVICE_MODULES += libboot_control_client
+TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += $(TARGET_OUT_SHARED_LIBRARIES)/libboot_control_client.so
+
 # /data is not encrypted on this phone (3.10 kernel f2fs) - no crypto, saves space.
 TW_INCLUDE_CRYPTO := false
 TW_INCLUDE_FBE := false
