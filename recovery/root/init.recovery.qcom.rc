@@ -1,0 +1,9 @@
+# Imported by TWRP's init.rc as /init.recovery.${ro.hardware}.rc (ro.hardware=qcom).
+
+on early-init
+    # The athene kernel is built with a 30 s hung task timeout that panics
+    # (CONFIG_BOOTPARAM_HUNG_TASK_PANIC). Android's init.rc switches the detector off; TWRP's
+    # recovery init.rc does not, and the MPM worker that sleeps until the next low power
+    # transition is reported as hung after ~60 s in recovery and panics the phone.
+    write /proc/sys/kernel/hung_task_timeout_secs 0
+    write /proc/sys/kernel/hung_task_panic 0
