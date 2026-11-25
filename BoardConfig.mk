@@ -87,7 +87,9 @@ TW_EXTRA_LANGUAGES := false
 TW_INCLUDE_NTFS_3G := false
 TW_NO_EXFAT_FUSE := true
 TW_NO_FASTBOOTD := true
-TW_EXCLUDE_ENCRYPTED_BACKUPS := true
+# TW_EXCLUDE_ENCRYPTED_BACKUPS must stay unset: in twrp-14.1 "true" makes recovery link libopenaes
+# while openaes/Android.mk skips building it. Unset already builds recovery with
+# -DTW_EXCLUDE_ENCRYPTED_BACKUPS (bootable/recovery/Android.mk).
 
 # Debug (remove once stable)
 TWRP_INCLUDE_LOGCAT := true
