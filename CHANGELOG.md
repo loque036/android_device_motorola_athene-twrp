@@ -2,10 +2,22 @@
 
 Every TWRP build that boots on the phone (Moto G4 XT1622), newest first.
 
-## Unreleased: 2026-11-25, build 2 (in progress)
+## 2026-11-25, build 2 (flashed to the recovery partition on 2026-11-26)
+
+First release. Image 16623616 bytes, 256000 bytes free in the recovery partition.
 
 - Battery level and charging state show again: TWRP reads them from the kernel
   (`TW_USE_LEGACY_BATTERY_SERVICES`). Build 1 asked the battery HAL, which is not in this recovery.
+
+Tested on the phone:
+- Loaded with `fastboot boot`: boots, battery shows, adb works, /system_root mounts read-write.
+- Touch works (tested on build 1; same UI code).
+- Flashed with `fastboot flash recovery`, then started with `adb reboot recovery`: boots to TWRP,
+  battery shows, /data and /cache mount. Android still boots normally afterwards.
+
+Not tested yet: backup and restore, installing zips, adb sideload.
+
+Known limits: same as build 1 (no MTP, no logcat, no decryption, clock wrong until set).
 
 ## Unreleased: 2026-11-25, build 1 (tested with `fastboot boot`, not flashed yet)
 
