@@ -13,6 +13,9 @@ It is the recovery for the unofficial LineageOS builds made with
 same patched 3.10 kernel. The kernel is what makes adb work: the stock 3.10 kernel has no
 FunctionFS AIO, so adb in older TWRP builds for this phone stayed "offline" or "unauthorized".
 
+**64-bit**, like the LineageOS builds: an arm64 kernel and recovery (`arm64-v8a`), with 32-bit (`armv7`)
+as the second architecture. Motorola's stock firmware for this phone is 32-bit only.
+
 > **Made by an AI.** The device tree, build scripts and docs in this repository were written by
 > **Claude** (Anthropic's AI model, working through Claude Code). [@loque036](https://github.com/loque036)
 > owns the project and the phone, decides what to work on and tests every build on the device.
