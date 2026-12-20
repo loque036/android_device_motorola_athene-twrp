@@ -7,3 +7,8 @@ on early-init
     # transition is reported as hung after ~60 s in recovery and panics the phone.
     write /proc/sys/kernel/hung_task_timeout_secs 0
     write /proc/sys/kernel/hung_task_panic 0
+
+on init
+    # LineageOS zips write /dev/block/bootdevice/by-name/{system,oem,boot}. The stock and
+    # LineageOS recoveries create this link; without it every ROM zip stops with E1001.
+    symlink /dev/block/platform/soc.0/7824900.sdhci /dev/block/bootdevice
