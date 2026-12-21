@@ -14,6 +14,8 @@ python3 $D/tools/patch-twrp.py
 
 echo "##### [$(date "+%F %T")] build"
 export ALLOW_MISSING_DEPENDENCIES=true
+# neutral build user/host in prop.default (ro.build.user, the eng.<user> build id)
+export BUILD_USERNAME=builder BUILD_HOSTNAME=athene
 set +u
 source build/envsetup.sh
 lunch twrp_athene-ap2a-eng  # Android 14: <product>-<release>-<variant>

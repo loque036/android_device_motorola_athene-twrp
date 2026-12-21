@@ -2,6 +2,15 @@
 
 Every TWRP build that boots on the phone (Moto G4 XT1622), newest first.
 
+## Unreleased: build 5 (release candidate)
+
+- No personal build details in the image: the build user and host in `prop.default`
+  (`ro.build.user`, the `eng.<user>` build id) are now neutral, and so is the user in the kernel's
+  version string (same kernel code, 10 bytes of the banner changed).
+- README: install and build instructions.
+
+Same device tree and ramdisk contents as build 4 otherwise. Not tested yet.
+
 ## 2026-12-21, build 4 (flashed to the recovery partition on 2026-12-21)
 
 - GApps install: `/dev/block/bootdevice/by-name/product` now links to the oem partition, where
