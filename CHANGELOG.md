@@ -2,13 +2,17 @@
 
 Every TWRP build that boots on the phone (Moto G4 XT1622), newest first.
 
-## Unreleased: build 3 (in progress)
+## Unreleased: 2026-12-21, build 3 (tested with `fastboot boot`, not flashed yet)
 
 - LineageOS zips install: TWRP now creates `/dev/block/bootdevice` at boot, as the stock and
   LineageOS recoveries do. Build 2 did not, so every ROM zip stopped with
   `E1001: Failed to update system image` (the zips write `/dev/block/bootdevice/by-name/system`).
 
-Not tested yet.
+Image 16623616 bytes, 256000 bytes free in the recovery partition.
+
+Tested with `fastboot boot`: boots, `/dev/block/bootdevice` points to the eMMC and
+`by-name/system`, `oem` and `boot` resolve through it; `ro.product.device` is athene, so the
+LineageOS zip's device check passes. Installing the zip itself is not tested yet.
 
 ## 2026-11-25, build 2 (flashed to the recovery partition on 2026-11-26)
 
