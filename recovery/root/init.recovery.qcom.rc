@@ -12,3 +12,7 @@ on init
     # LineageOS zips write /dev/block/bootdevice/by-name/{system,oem,boot}. The stock and
     # LineageOS recoveries create this link; without it every ROM zip stops with E1001.
     symlink /dev/block/platform/soc.0/7824900.sdhci /dev/block/bootdevice
+    # LineageOS 24 keeps its product image on the oem partition. GApps installers
+    # (MindTheGapps) find the product partition as bootdevice/by-name/product when the fstab
+    # gives them none in AOSP format; without it they copied their product files into RAM.
+    symlink oem /dev/block/platform/soc.0/7824900.sdhci/by-name/product

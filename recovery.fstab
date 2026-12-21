@@ -10,6 +10,10 @@
 /recovery       emmc    /dev/block/by-name/recovery      flags=backup=1;display="Recovery";flashimg=1
 /system_root    ext4    /dev/block/by-name/system        flags=backup=1;display="System";wipeingui
 /system_image   emmc    /dev/block/by-name/system        flags=backup=1;display="System Image";flashimg=1
+# LineageOS 24 puts its product image on the oem partition (/system/product links to /product).
+# Mounted by TWRP for backups; GApps installers find the partition through the by-name/product
+# link made in init.recovery.qcom.rc (they read fstabs in AOSP format only).
+/product        ext4    /dev/block/by-name/oem           flags=backup=1;display="Product"
 /data           f2fs    /dev/block/by-name/userdata      flags=backup=1;display="Data";fsflags="nosuid,nodev,noatime,nodiratime,inline_xattr,inline_data"
 /cache          ext4    /dev/block/by-name/cache         flags=backup=1;display="Cache"
 /persist        ext4    /dev/block/by-name/persist       flags=backup=1;display="Persist"

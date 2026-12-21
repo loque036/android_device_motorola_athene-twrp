@@ -2,6 +2,16 @@
 
 Every TWRP build that boots on the phone (Moto G4 XT1622), newest first.
 
+## Unreleased: build 4 (in progress)
+
+- GApps install: `/dev/block/bootdevice/by-name/product` now links to the oem partition, where
+  LineageOS 24 keeps its product image, and `/product` is in the fstab. MindTheGapps looks for
+  that by-name link (it reads fstabs in AOSP format only); with build 3 it found no product
+  partition and copied Play Services and the Play Store into `/system/product`, a link to
+  `/product`, which in the recovery was only a folder in RAM. The ROM zip installed fine.
+
+Not tested yet.
+
 ## Unreleased: 2026-12-21, build 3 (tested with `fastboot boot`, not flashed yet)
 
 - LineageOS zips install: TWRP now creates `/dev/block/bootdevice` at boot, as the stock and
