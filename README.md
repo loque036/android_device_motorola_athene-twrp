@@ -90,8 +90,8 @@ On a Linux x86-64 host with Docker; the port kit's `rom-build:athene` image work
 ### Kernel
 
 `prebuilt/Image.gz` and `prebuilt/dt.img` are a Linux 3.10.108 kernel built with GCC 4.9, see
-[prebuilt/README.md](prebuilt/README.md). Its source is published with the athene-port-kit release
-(`kernel-athene-3.10.108-source.tar.xz`; this recovery's kernel config is `twrp_release.config`).
+[prebuilt/README.md](prebuilt/README.md). Its source is [loque036/android_kernel_motorola_athene](https://github.com/loque036/android_kernel_motorola_athene)
+(tag `twrp-build5`; this recovery's kernel config is `athene/twrp-build5.config` on branch `lineage-24.0`).
 
 ## Credits
 
@@ -101,4 +101,4 @@ acroreiser (kernel backports), LineageOS, AOSP.
 ## License
 
 Apache License 2.0: see [LICENSE](LICENSE). The kernel image built into the recovery is GPL-2.0;
-its source is published with the athene-port-kit release.
+its source is [loque036/android_kernel_motorola_athene](https://github.com/loque036/android_kernel_motorola_athene).
