@@ -59,7 +59,7 @@ and check its SHA-256.
 
 Later, reach TWRP from the bootloader menu (steps 1 and 4) or with `adb reboot recovery`.
 Installing LineageOS: see the port kit's
-[INSTALL.md](https://github.com/loque036/athene-port-kit/blob/main/docs/INSTALL.md).
+[INSTALL.md](https://github.com/loque036/athene-port-kit/blob/lineageos/docs/INSTALL.md).
 
 ## Building
 
