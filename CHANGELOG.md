@@ -9,7 +9,11 @@ Every TWRP build that boots on the phone (Moto G4 XT1622), newest first.
   version string (same kernel code, 10 bytes of the banner changed).
 - README: install and build instructions.
 
-Same device tree and ramdisk contents as build 4 otherwise. Not tested yet.
+Same device tree and ramdisk contents as build 4 otherwise. Image 16637952 bytes (241664 bytes free),
+SHA-256 `a756658047be420da5b52aaf67aad2b9bfb1df299146df5738f2ae18fbe0593e`.
+Booted with `fastboot boot` on 2026-12-22: neutral `ro.build.user`/`ro.build.host` and kernel banner
+checked on the phone, /data (f2fs) and /cache mount, internal storage readable, reboot to system
+works. Not flashed yet.
 
 ## 2026-12-21, build 4 (flashed to the recovery partition on 2026-12-21)
 
