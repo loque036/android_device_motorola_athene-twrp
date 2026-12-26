@@ -1,7 +1,7 @@
 # TWRP for the Moto G4 (athene)
 
 ![TWRP](https://img.shields.io/badge/TWRP-twrp--14.1-0C5DA5)
-![Status](https://img.shields.io/badge/status-release_(build_5)-brightgreen)
+![Status](https://img.shields.io/badge/status-release_(build_6)-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 TWRP device tree for the **Motorola Moto G4 (athene, XT1622)**, built from the
@@ -41,16 +41,16 @@ the LineageOS builds for this phone).
 
 ## Installing
 
-You need an unlocked bootloader and a PC with `fastboot`. Download `twrp-athene-build5.img`
+You need an unlocked bootloader and a PC with `fastboot`. Download `twrp-athene-build6.img`
 from the [athene-port-kit release](https://github.com/loque036/athene-port-kit/releases/latest)
 and check its SHA-256.
 
 1. Power the phone off, then hold **Power + Volume Down** to reach the bootloader.
-2. Optional, to try it without writing anything: `fastboot boot twrp-athene-build5.img`.
+2. Optional, to try it without writing anything: `fastboot boot twrp-athene-build6.img`.
 3. Flash it:
 
    ```
-   fastboot flash recovery twrp-athene-build5.img
+   fastboot flash recovery twrp-athene-build6.img
    ```
 
    `Image not signed or corrupt` from the bootloader is normal on an unlocked Moto.
@@ -91,7 +91,7 @@ On a Linux x86-64 host with Docker; the port kit's `rom-build:athene` image work
 
 `prebuilt/Image.gz` and `prebuilt/dt.img` are a Linux 3.10.108 kernel built with GCC 4.9, see
 [prebuilt/README.md](prebuilt/README.md). Its source is [loque036/android_kernel_motorola_athene](https://github.com/loque036/android_kernel_motorola_athene)
-(tag `twrp-build5`; this recovery's kernel config is `athene/twrp-build5.config` on branch `lineage-24.0`).
+(tag `twrp-build6`; this recovery's kernel config is `athene/twrp-build5.config` on branch `lineage-24.0`).
 
 ## Credits
 

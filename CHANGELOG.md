@@ -2,7 +2,18 @@
 
 Every TWRP build that boots on the phone (Moto G4 XT1622), newest first.
 
-## Unreleased: build 5 (release candidate)
+## Unreleased: build 6 (release candidate)
+
+- Kernel: fixed a bug in the USB driver behind adb and sideload. It wrote to memory it had
+  already freed, which could stop a storage read for good and freeze the recovery while it was
+  connected to a PC (port kit fix 241). Earlier builds have this bug.
+- Kernel: a cancelled USB transfer no longer keeps the USB endpoint busy (port kit fix 164).
+
+Same device tree and ramdisk contents as build 5 otherwise. Image 16637952 bytes (241664 bytes free),
+SHA-256 `87691c5f4efeec58888b227c45455d43222e03bf2f44f78496a8531276757cfb`.
+Not booted yet.
+
+## 2026-12-22, build 5 (flashed to the recovery partition)
 
 - No personal build details in the image: the build user and host in `prop.default`
   (`ro.build.user`, the `eng.<user>` build id) are now neutral, and so is the user in the kernel's
@@ -13,7 +24,7 @@ Same device tree and ramdisk contents as build 4 otherwise. Image 16637952 bytes
 SHA-256 `a756658047be420da5b52aaf67aad2b9bfb1df299146df5738f2ae18fbe0593e`.
 Booted with `fastboot boot` on 2026-12-22: neutral `ro.build.user`/`ro.build.host` and kernel banner
 checked on the phone, /data (f2fs) and /cache mount, internal storage readable, reboot to system
-works. Not flashed yet.
+works.
 
 ## 2026-12-21, build 4 (flashed to the recovery partition on 2026-12-21)
 
