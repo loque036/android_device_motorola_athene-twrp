@@ -2,7 +2,7 @@
 
 Every TWRP build that boots on the phone (Moto G4 XT1622), newest first.
 
-## Unreleased: build 6 (release candidate)
+## 2026-12-26, build 6 (flashed to the recovery partition)
 
 - Kernel: fixed a bug in the USB driver behind adb and sideload. It wrote to memory it had
   already freed, which could stop a storage read for good and freeze the recovery while it was
@@ -12,7 +12,8 @@ Every TWRP build that boots on the phone (Moto G4 XT1622), newest first.
 Same device tree and ramdisk contents as build 5 otherwise. Image 16637952 bytes (241664 bytes free),
 SHA-256 `87691c5f4efeec58888b227c45455d43222e03bf2f44f78496a8531276757cfb`.
 Booted with `fastboot boot` on 2026-12-26: /data (f2fs) and /cache mount, 1.8 GB read over adb, reboot
-to system works. Not flashed yet.
+to system works. Then flashed: the recovery partition reads back identical to the image, and it
+installed LineageOS 24 (2026-12-26 build), MindTheGapps 17 and the GApps add-on.
 
 ## 2026-12-22, build 5 (flashed to the recovery partition)
 
