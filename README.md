@@ -42,7 +42,7 @@ the LineageOS builds for this phone).
 ## Installing
 
 You need an unlocked bootloader and a PC with `fastboot`. Download `twrp-athene-build6.img`
-from the [athene-port-kit release](https://github.com/loque036/athene-port-kit/releases/latest)
+from the [latest release](https://github.com/loque036/android_device_motorola_athene-twrp/releases/latest)
 and check its SHA-256.
 
 1. Power the phone off, then hold **Power + Volume Down** to reach the bootloader.
